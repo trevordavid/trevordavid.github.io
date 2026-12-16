@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     themeToggle.onclick = function() {
         var currentTheme = document.documentElement.getAttribute("data-theme");
-        var targetTheme = "4";
+        var targetTheme;
         
         if (currentTheme === "1") { targetTheme = "3"; }
         else if (currentTheme === "3") { targetTheme = "4"; }

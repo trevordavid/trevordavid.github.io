@@ -1,5 +1,3 @@
-/* global importScripts */
-
 importScripts("v1298-system-data.js");
 
 var G_AU3_SOLAR_DAY2 = 0.00029591220828559104;

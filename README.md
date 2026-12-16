@@ -20,10 +20,26 @@ Open `http://127.0.0.1:4173`.
 
 ## Checks
 
+Use Node.js 24, as specified in `.nvmrc`:
+
 ```sh
-npm install
+nvm install
+nvm use
+npm ci --ignore-scripts
 npm test
+npm audit --audit-level=low
 ```
+
+Dependencies are installed from `package-lock.json`; `node_modules` is not tracked.
+HTMLHint's `glob` dependency is overridden to a patched release until HTMLHint
+updates its own dependency range.
+
+## Deployment
+
+GitHub Pages uses **GitHub Actions** as its publishing source. The `CI/CD`
+workflow is the only deployment workflow: it checks and audits the code, prepares
+the static files, and deploys after those checks pass. Pull requests run the checks
+without deploying. Deployment retries reuse the prepared artifact.
 
 ## Notes
 
