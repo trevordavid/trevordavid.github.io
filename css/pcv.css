@@ -91,6 +91,15 @@ body {
 
 .content-row-bottom {
     margin-top: auto;
+    gap: 8px;
+}
+
+.content-row-bottom button {
+    width: auto;
+}
+
+.content-row-bottom button[hidden] {
+    display: none;
 }
 
 /* Buttons & Links */

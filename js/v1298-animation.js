@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function() {
     var asciiContainer = document.getElementById("ascii");
     var asciiHint = document.getElementById("ascii-hint");
     var asciiPre = asciiContainer ? asciiContainer.querySelector("pre") : null;
+    var animationToggle = document.getElementById("animation-toggle");
 
     if (!system || !asciiContainer || !asciiPre || !window.Worker) {
         return;
@@ -17,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function() {
     var latestPlanets = [];
     var latestPlanetCells = {};
     var hoveredPlanetId = null;
-    var isUnlocked = false;
+    var isExpanded = true;
     var showOrbitGuides = true;
     var isInteractionPaused = false;
     var hoverPauseEnabled = true;
@@ -43,8 +44,24 @@ document.addEventListener("DOMContentLoaded", function() {
         query.addListener(listener);
     }
 
+    function canAnimate() {
+        return desktopQuery.matches && hoverQuery.matches && !motionQuery.matches;
+    }
+
     function shouldAnimate() {
-        return isUnlocked && desktopQuery.matches && hoverQuery.matches && !motionQuery.matches;
+        return isExpanded && canAnimate();
+    }
+
+    function syncAnimationToggle() {
+        if (!animationToggle) {
+            return;
+        }
+
+        var isVisible = worker !== null;
+        animationToggle.hidden = !canAnimate();
+        animationToggle.setAttribute("aria-expanded", isVisible ? "true" : "false");
+        animationToggle.setAttribute("aria-label", isVisible ? "Hide animation" : "Show animation");
+        animationToggle.querySelector(".company-name").textContent = isVisible ? "[-]" : "[+]";
     }
 
     function setCursorValue(value) {
@@ -290,6 +307,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         };
         worker.onerror = function() {
+            isExpanded = false;
             stopWorker();
         };
 
@@ -300,6 +318,7 @@ document.addEventListener("DOMContentLoaded", function() {
         hoverPauseEnabled = true;
         syncCursor();
         worker.postMessage({ type: "start" });
+        syncAnimationToggle();
     }
 
     function stopWorker() {
@@ -323,6 +342,7 @@ document.addEventListener("DOMContentLoaded", function() {
         asciiContainer.setAttribute("aria-hidden", "true");
         syncCursor();
         document.body.classList.remove("has-ascii-animation");
+        syncAnimationToggle();
     }
 
     function getPointerCoordinates(event) {
@@ -417,20 +437,17 @@ document.addEventListener("DOMContentLoaded", function() {
         startWorker();
     }
 
-    function unlockAnimation() {
-        if (isUnlocked) {
-            return;
-        }
-
-        isUnlocked = true;
-        syncAnimationState();
+    if (animationToggle) {
+        animationToggle.addEventListener("click", function() {
+            isExpanded = !isExpanded;
+            syncAnimationState();
+        });
     }
 
     subscribe(desktopQuery, syncAnimationState);
     subscribe(hoverQuery, syncAnimationState);
     subscribe(motionQuery, syncAnimationState);
     document.addEventListener("visibilitychange", syncAnimationState);
-    document.addEventListener("theme-toggle-activated", unlockAnimation);
 
     syncAnimationState();
 });

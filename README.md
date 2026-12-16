@@ -27,6 +27,8 @@ npm test
 
 ## Notes
 
-- The underscore at the bottom cycles through the 3 themes.
+- The desktop animation is visible by default; the bottom `[-]` / `[+]` control hides or shows it. It stays disabled on mobile devices and when reduced motion is preferred.
+- The `[↺]` control at the bottom cycles through the 3 themes.
+- The Portfolio link is temporarily commented out in `index.html` and can be restored by uncommenting its block.
 - Press and publication content is data-driven from the JS files above.
 - The site can be hosted as a static site on GitHub Pages or any equivalent host.

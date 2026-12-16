@@ -94,7 +94,7 @@
                     </a>
                 </div>
 
-                <!-- Portfolio Link -->
+                <!-- Portfolio Link (temporarily hidden; uncomment to restore)
                 <div class="content-row">
                     <a href="https://github.com/trevordavid/portfolio/" target="_blank" rel="noopener noreferrer" class="content-link" id="link-portfolio" tabindex="1">
                         <div class="text-container">
@@ -103,6 +103,7 @@
                         </div>
                     </a>
                 </div>
+                -->
 
                 <!-- Publications Section -->
                 <div class="content-row">
@@ -179,12 +180,16 @@
                     <div id="ascii-hint" class="ascii-hint">[&nbsp;]</div>
                 </div>
 
-                <!-- Theme Toggle -->
+                <!-- Animation and Theme Controls -->
                 <div class="content-row content-row-bottom">
+                    <button id="animation-toggle" class="content-switch no-mobile" tabindex="1" aria-label="Hide animation" aria-controls="ascii" aria-expanded="true" hidden>
+                        <div class="text-container">
+                            <span class="company-name">[-]</span>
+                        </div>
+                    </button>
                     <button id="theme-toggle" class="content-switch" tabindex="1" aria-label="Cycle theme">
                         <div class="text-container">
-                            <span class="company-name">[+]</span>
-                            <span class="mobile-only">[⬏]</span>
+                            <span class="company-name">[↺]</span>
                         </div>
                     </button>
                 </div>
