@@ -180,6 +180,15 @@
                     <div id="ascii-hint" class="ascii-hint">[&nbsp;]</div>
                 </div>
 
+                <p id="animation-explainer" class="animation-explainer" hidden>
+                    The asterisk marks V1298 Tau, a young star with four planets
+                    (<a href="https://iopscience.iop.org/article/10.3847/2041-8213/ab4c99" target="_blank" rel="noopener noreferrer">ApJ Letters, 2019</a>).
+                    Their gravity can make them pass in front of the star hours early or late, a clue we used to weigh them
+                    (<a href="https://www.nature.com/articles/s41586-025-09840-z" target="_blank" rel="noopener noreferrer">Nature, 2026</a>).
+                    Your browser calculates those same gravitational tugs as you watch.
+                    Click a planet to speed it up and see how its orbit changes.
+                </p>
+
                 <!-- Animation and Theme Controls -->
                 <div class="content-row content-row-bottom">
                     <button id="animation-toggle" class="content-switch no-mobile" tabindex="1" aria-label="Hide animation" aria-controls="ascii" aria-expanded="true" hidden>
@@ -191,6 +200,9 @@
                         <div class="text-container">
                             <span class="company-name">[↺]</span>
                         </div>
+                    </button>
+                    <button id="animation-explainer-toggle" class="content-switch no-mobile" tabindex="1" aria-label="About the V1298 Tau simulation" aria-controls="animation-explainer" aria-expanded="false" hidden>
+                        <span class="text-container">[?]</span>
                     </button>
                 </div>
             </div>

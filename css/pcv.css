@@ -96,6 +96,11 @@ body {
 
 .content-row-bottom button {
     width: auto;
+    scroll-margin-bottom: 24px;
+}
+
+.content-row-bottom .text-container {
+    padding: 0;
 }
 
 .content-row-bottom button[hidden] {
@@ -174,6 +179,29 @@ button, a.content-link {
 
 .ascii-hint {
     display: none;
+}
+
+.animation-explainer {
+    margin-bottom: 12px;
+    text-transform: none;
+}
+
+.animation-explainer a {
+    color: inherit;
+    text-transform: none;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+}
+
+.animation-explainer a:hover,
+#animation-explainer-toggle[aria-expanded="true"] .text-container {
+    background-color: var(--hover-color);
+}
+
+.content-row-bottom button:focus-visible,
+.animation-explainer a:focus-visible {
+    outline: 1px solid currentcolor;
+    outline-offset: 2px;
 }
 
 /* Mobile Adjustments */
