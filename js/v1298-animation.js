@@ -56,17 +56,18 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function syncAnimationControls() {
+        var showControls = canAnimate();
         var isVisible = worker !== null;
         if (animationToggle) {
-            animationToggle.hidden = !canAnimate();
+            animationToggle.hidden = !showControls;
             animationToggle.setAttribute("aria-expanded", isVisible ? "true" : "false");
             animationToggle.setAttribute("aria-label", isVisible ? "Hide animation" : "Show animation");
             animationToggle.querySelector(".company-name").textContent = isVisible ? "[-]" : "[+]";
         }
 
         if (explainerToggle && explainer) {
-            explainerToggle.hidden = !isVisible;
-            explainer.hidden = !isVisible || !isExplainerOpen;
+            explainerToggle.hidden = !showControls;
+            explainer.hidden = !showControls || !isExplainerOpen;
             explainerToggle.setAttribute("aria-expanded", String(!explainer.hidden));
         }
     }
