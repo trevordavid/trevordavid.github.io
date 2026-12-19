@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Configuration
     const siteConfig = {
-        name: "trevor",
         siteUrl: "https://trevorjdavid.com/",
         // Email is encoded using Base64 for better protection against scrapers
         emailUser: "dHJldm9yamRhdmlk", // Base64 encoded "trevorjdavid"
@@ -40,20 +39,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Apply site config
-    document.title = siteConfig.name;
-    document.querySelector('meta[name="description"]').setAttribute("content", siteConfig.name);
-    document.querySelector('meta[property="og:description"]').setAttribute("content", siteConfig.name);
     document.querySelector('meta[property="og:url"]').setAttribute("content", siteConfig.siteUrl);
 
     var canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
         canonicalLink.setAttribute("href", siteConfig.siteUrl);
-    }
-
-    // More specific selector that won't affect press items
-    const nameElement = document.querySelector('.content-container > .content-row:nth-child(3) .company-name');
-    if (nameElement) {
-        nameElement.textContent = siteConfig.name;
     }
 
     // Theme handling
